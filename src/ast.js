@@ -22,118 +22,160 @@
   THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 */
 
-function isExpression(node) {
-    if (node == null) { return false; }
-    switch (node.type) {
-        case 'ArrayExpression':
-        case 'AssignmentExpression':
-        case 'BinaryExpression':
-        case 'CallExpression':
-        case 'ConditionalExpression':
-        case 'FunctionExpression':
-        case 'Identifier':
-        case 'Literal':
-        case 'LogicalExpression':
-        case 'MemberExpression':
-        case 'NewExpression':
-        case 'ObjectExpression':
-        case 'SequenceExpression':
-        case 'ThisExpression':
-        case 'UnaryExpression':
-        case 'UpdateExpression':
-            return true;
-    }
+/**
+ *
+ * @param {import('eslint').Rule.Node} node
+ * @returns {boolean}
+ */
+function isExpression (node) {
+  if (node === null || node === undefined) {
     return false;
-}
-
-function isIterationStatement(node) {
-    if (node == null) { return false; }
-    switch (node.type) {
-        case 'DoWhileStatement':
-        case 'ForInStatement':
-        case 'ForStatement':
-        case 'WhileStatement':
-            return true;
-    }
+  }
+  switch (node.type) {
+  case 'ArrayExpression':
+  case 'AssignmentExpression':
+  case 'BinaryExpression':
+  case 'CallExpression':
+  case 'ConditionalExpression':
+  case 'FunctionExpression':
+  case 'Identifier':
+  case 'Literal':
+  case 'LogicalExpression':
+  case 'MemberExpression':
+  case 'NewExpression':
+  case 'ObjectExpression':
+  case 'SequenceExpression':
+  case 'ThisExpression':
+  case 'UnaryExpression':
+  case 'UpdateExpression':
+    return true;
+  default:
     return false;
+  }
 }
 
-function isStatement(node) {
-    if (node == null) { return false; }
-    switch (node.type) {
-        case 'BlockStatement':
-        case 'BreakStatement':
-        case 'ContinueStatement':
-        case 'DebuggerStatement':
-        case 'DoWhileStatement':
-        case 'EmptyStatement':
-        case 'ExpressionStatement':
-        case 'ForInStatement':
-        case 'ForStatement':
-        case 'IfStatement':
-        case 'LabeledStatement':
-        case 'ReturnStatement':
-        case 'SwitchStatement':
-        case 'ThrowStatement':
-        case 'TryStatement':
-        case 'VariableDeclaration':
-        case 'WhileStatement':
-        case 'WithStatement':
-            return true;
-    }
+/**
+ *
+ * @param {import('eslint').Rule.Node} node
+ * @returns {boolean}
+ */
+function isIterationStatement (node) {
+  if (node === null || node === undefined) {
     return false;
+  }
+  switch (node.type) {
+  case 'DoWhileStatement':
+  case 'ForInStatement':
+  case 'ForStatement':
+  case 'WhileStatement':
+    return true;
+  default:
+    return false;
+  }
 }
 
-function isSourceElement(node) {
-    return isStatement(node) || node != null && node.type === 'FunctionDeclaration';
+/**
+ *
+ * @param {import('eslint').Rule.Node} node
+ * @returns {boolean}
+ */
+function isStatement (node) {
+  if (node === null || node === undefined) {
+    return false;
+  }
+  switch (node.type) {
+  case 'BlockStatement':
+  case 'BreakStatement':
+  case 'ContinueStatement':
+  case 'DebuggerStatement':
+  case 'DoWhileStatement':
+  case 'EmptyStatement':
+  case 'ExpressionStatement':
+  case 'ForInStatement':
+  case 'ForStatement':
+  case 'IfStatement':
+  case 'LabeledStatement':
+  case 'ReturnStatement':
+  case 'SwitchStatement':
+  case 'ThrowStatement':
+  case 'TryStatement':
+  case 'VariableDeclaration':
+  case 'WhileStatement':
+  case 'WithStatement':
+    return true;
+  default:
+    return false;
+  }
 }
 
-function trailingStatement(node) {
-    switch (node.type) {
-        case 'IfStatement':
-            if (node.alternate != null) {
-                return node.alternate;
-            }
-            return node.consequent;
+/**
+ *
+ * @param {import('eslint').Rule.Node} node
+ * @returns {boolean}
+ */
+function isSourceElement (node) {
+  return isStatement(node) || (
+    node !== undefined && node !== null && node.type === 'FunctionDeclaration'
+  );
+}
 
-        case 'LabeledStatement':
-        case 'ForStatement':
-        case 'ForInStatement':
-        case 'WhileStatement':
-        case 'WithStatement':
-            return node.body;
+/**
+ *
+ * @param {import('eslint').Rule.Node} node
+ * @returns {import('eslint').Rule.Statement}
+ */
+function trailingStatement (node) {
+  switch (node.type) {
+  case 'IfStatement':
+    if (node.alternate !== null && node.alternate !== undefined) {
+      return node.alternate;
     }
+    return node.consequent;
+
+  case 'LabeledStatement':
+  case 'ForStatement':
+  case 'ForInStatement':
+  case 'WhileStatement':
+  case 'WithStatement':
+    return node.body;
+  default:
     return null;
+  }
 }
 
-function isProblematicIfStatement(node) {
-    if (node.type !== 'IfStatement') {
-        return false;
-    }
-    if (node.alternate == null) {
-        return false;
-    }
-    let current = node.consequent;
-    do {
-        if (current.type === 'IfStatement') {
-            if (current.alternate == null)  {
-                return true;
-            }
-        }
-        current = trailingStatement(current);
-    } while (current);
-
+/**
+ *
+ * @param {import('eslint').Rule.Node} node
+ * @returns {boolean}
+ */
+function isProblematicIfStatement (node) {
+  if (node.type !== 'IfStatement') {
     return false;
+  }
+  if (node.alternate === null || node.alternate === undefined) {
+    return false;
+  }
+  let current = node.consequent;
+  do {
+    if (current.type === 'IfStatement') {
+      if (current.alternate === null || current.alternate === undefined) {
+        return true;
+      }
+    }
+    current = trailingStatement(current);
+  } while (current);
+
+  return false;
 }
 
 export {
-    isExpression,
-    isStatement,
-    isIterationStatement,
-    isSourceElement,
-    isProblematicIfStatement,
+  isExpression,
+  isStatement,
+  isIterationStatement,
+  isSourceElement,
+  isProblematicIfStatement,
 
-    trailingStatement
+  trailingStatement
 };
 
 /* vim: set sw=4 ts=4 et tw=80 : */

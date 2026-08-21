@@ -30,8 +30,9 @@ section [14](https://es5.github.io/#x14).
 
 Returns `Statement?` if `node` has trailing `Statement`.
 ```js
-if (cond)
-    consequent;
+if (cond) {
+  consequent;
+}
 ```
 When taking this `IfStatement`, returns `consequent;` statement.
 
@@ -39,17 +40,17 @@ When taking this `IfStatement`, returns `consequent;` statement.
 
 Returns `true` if `node` is a problematic `IfStatement`. If `node` is a problematic `IfStatement`, `node` cannot be represented as an one-to-one JavaScript code.
 ```js
-{
-    type: 'IfStatement',
-    consequent: {
-        type: 'WithStatement',
-        body: {
-            type: 'IfStatement',
-            consequent: {type: 'EmptyStatement'}
-        }
-    },
-    alternate: {type: 'EmptyStatement'}
-}
+const ast = {
+  type: 'IfStatement',
+  consequent: {
+    type: 'WithStatement',
+    body: {
+      type: 'IfStatement',
+      consequent: {type: 'EmptyStatement'}
+    }
+  },
+  alternate: {type: 'EmptyStatement'}
+};
 ```
 The above node cannot be represented as a JavaScript code, since the top level `else` alternate belongs to an inner `IfStatement`.
 

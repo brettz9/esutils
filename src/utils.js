@@ -1,3 +1,4 @@
+/* eslint-disable unicorn/no-barrel-files -- Convenient */
 /*
   Copyright (C) 2013 Yusuke Suzuki <utatane.tea@gmail.com>
 
@@ -27,7 +28,7 @@ import * as ast from './ast.js';
 import * as code from './code.js';
 import * as keyword from './keyword.js';
 
-export { ast, code, keyword };
+export {ast, code, keyword};
 
 /*
 // This syntax is shown on MDN, but not recognized by ESLint parser

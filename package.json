@@ -4,13 +4,14 @@
   "homepage": "https://github.com/estools/esutils",
   "bugs": "https://github.com/estools/esutils/issues",
   "main": "./dist/esutils.min.js",
+  "type": "module",
   "exports": {
     "import": "./dist/esutils.esm.min.js",
     "require": "./dist/esutils.min.js"
   },
   "version": "2.0.4-dev",
   "engines": {
-    "node": ">=0.10.0"
+    "node": "^22.16.0 || >=24.0.0"
   },
   "directories": {
     "lib": "./dist"
@@ -35,24 +36,24 @@
     "type": "git",
     "url": "http://github.com/estools/esutils.git"
   },
-  "dependencies": {},
   "devDependencies": {
-    "@babel/core": "^7.17.9",
-    "@babel/preset-env": "^7.16.11",
-    "@babel/register": "^7.17.7",
-    "@rollup/plugin-babel": "^5.3.1",
-    "chai": "~4.3.6",
-    "coffeescript": "^2.6.1",
-    "eslint": "^8.12.0",
-    "mocha": "~9.2.2",
-    "nyc": "^15.1.0",
+    "@babel/core": "^8.0.1",
+    "@babel/preset-env": "^8.0.2",
+    "@babel/register": "^8.0.1",
+    "@rollup/plugin-babel": "^7.1.0",
+    "@rollup/plugin-terser": "^1.0.0",
+    "@unicode/unicode-17.0.0": "^1.6.17",
+    "c8": "^12.0.0",
+    "chai": "~6.2.2",
+    "eslint": "^10.8.1",
+    "eslint-config-ash-nazg": "^42.5.0",
+    "mocha": "~11.8.0",
     "regenerate": "~1.4.2",
-    "rollup": "^2.70.1",
-    "rollup-plugin-terser": "^7.0.2",
-    "unicode-13.0.0": "^0.8.0"
+    "rollup": "^4.62.5",
+    "typescript": "^7.0.2"
   },
   "license": "BSD-2-Clause",
-  "nyc": {
+  "c8": {
     "branches": 100,
     "lines": 100,
     "functions": 100,
@@ -69,7 +70,7 @@
     "build": "rollup -c",
     "test": "npm run lint && npm run unit-test",
     "lint": "eslint .",
-    "unit-test": "nyc mocha --require @babel/register --require chai/register-expect.js --require coffeescript/register.js test/**",
+    "unit-test": "c8 mocha --require @babel/register --require chai/register-expect.js test/**",
     "generate-regex": "node tools/generate-identifier-regex.js"
   }
 }
