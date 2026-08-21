@@ -1,8 +1,8 @@
 {
-  "name": "esutils",
+  "name": "@es-joy/esutils",
   "description": "utility box for ECMAScript language tools",
-  "homepage": "https://github.com/estools/esutils",
-  "bugs": "https://github.com/estools/esutils/issues",
+  "homepage": "https://github.com/es-joy/esutils",
+  "bugs": "https://github.com/es-joy//esutils/issues",
   "main": "./dist/esutils.min.js",
   "type": "module",
   "exports": {
@@ -34,7 +34,7 @@
   ],
   "repository": {
     "type": "git",
-    "url": "http://github.com/estools/esutils.git"
+    "url": "http://github.com/es-joy/esutils.git"
   },
   "devDependencies": {
     "@arethetypeswrong/cli": "^0.18.5",

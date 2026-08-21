@@ -1,6 +1,6 @@
-# esutils [![Build Status](https://secure.travis-ci.org/estools/esutils.svg)](http://travis-ci.org/estools/esutils)
-esutils ([esutils](http://github.com/estools/esutils)) is
-utility box for ECMAScript language tools.
+# @es-joy/esutils
+
+@es-joy/esutils is a utility box for ECMAScript language tools.
 
 ## API
 
