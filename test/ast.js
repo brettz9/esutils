@@ -171,22 +171,27 @@ describe('ast', function () {
     it('returns trailing statement if node has it', function () {
       expect(esutils.ast.trailingStatement({
         type: 'WhileStatement',
+        // @ts-expect-error -- Testing
         body: EMPTY
       })).to.be.eq(EMPTY);
       expect(esutils.ast.trailingStatement({
         type: 'WithStatement',
+        // @ts-expect-error -- Testing
         body: EMPTY
       })).to.be.eq(EMPTY);
       expect(esutils.ast.trailingStatement({
         type: 'ForStatement',
+        // @ts-expect-error -- Testing
         body: EMPTY
       })).to.be.eq(EMPTY);
       expect(esutils.ast.trailingStatement({
         type: 'ForInStatement',
+        // @ts-expect-error -- Testing
         body: EMPTY
       })).to.be.eq(EMPTY);
       expect(esutils.ast.trailingStatement({
         type: 'IfStatement',
+        // @ts-expect-error -- Testing
         consequent: EMPTY
       })).to.be.eq(EMPTY);
       expect(esutils.ast.trailingStatement({
@@ -194,16 +199,19 @@ describe('ast', function () {
         consequent: {
           type: 'EmptyStatement'
         },
+        // @ts-expect-error -- Testing
         alternate: EMPTY
       })).to.be.eq(EMPTY);
       expect(esutils.ast.trailingStatement({
         type: 'LabeledStatement',
+        // @ts-expect-error -- Testing
         body: EMPTY
       })).to.be.eq(EMPTY);
     });
     it('returns null if node doens\'t have trailing statement', function () {
       expect(esutils.ast.trailingStatement({
         type: 'DoWhileStatement',
+        // @ts-expect-error -- Testing
         body: EMPTY
       })).to.be.null;
       expect(esutils.ast.trailingStatement({
@@ -217,8 +225,10 @@ describe('ast', function () {
         type: 'IfStatement',
         consequent: {
           type: 'IfStatement',
+          // @ts-expect-error -- Testing bad argument
           consequent: EMPTY
         },
+        // @ts-expect-error -- Testing bad argument
         alternate: EMPTY
       })).to.be.true;
       expect(esutils.ast.isProblematicIfStatement({
@@ -227,9 +237,11 @@ describe('ast', function () {
           type: 'LabeledStatement',
           body: {
             type: 'IfStatement',
+            // @ts-expect-error -- Testing bad argument
             consequent: EMPTY
           }
         },
+        // @ts-expect-error -- Testing bad argument
         alternate: EMPTY
       })).to.be.true;
       expect(esutils.ast.isProblematicIfStatement({
@@ -238,9 +250,11 @@ describe('ast', function () {
           type: 'WithStatement',
           body: {
             type: 'IfStatement',
+            // @ts-expect-error -- Testing bad argument
             consequent: EMPTY
           }
         },
+        // @ts-expect-error -- Testing bad argument
         alternate: EMPTY
       })).to.be.true;
     });
@@ -250,11 +264,14 @@ describe('ast', function () {
       })).to.be.false;
       expect(esutils.ast.isProblematicIfStatement({
         type: 'IfStatement',
+        // @ts-expect-error -- Testing
         consequent: EMPTY,
+        // @ts-expect-error -- Testing
         alternate: EMPTY
       })).to.be.false;
       expect(esutils.ast.isProblematicIfStatement({
         type: 'IfStatement',
+        // @ts-expect-error -- Testing
         consequent: {
           type: 'IfStatement',
           consequent: {
@@ -278,6 +295,7 @@ describe('ast', function () {
           body: [
             {
               type: 'IfStatement',
+              // @ts-expect-error -- Testing
               consequent: EMPTY
             }
           ]
@@ -291,10 +309,12 @@ describe('ast', function () {
           body: [
             {
               type: 'IfStatement',
+              // @ts-expect-error -- Testing
               consequent: EMPTY
             }
           ]
         },
+        // @ts-expect-error -- Testing
         alternate: EMPTY
       })).to.be.false;
       expect(esutils.ast.isProblematicIfStatement({
@@ -303,9 +323,11 @@ describe('ast', function () {
           type: 'DoWhileStatement',
           body: {
             type: 'IfStatement',
+            // @ts-expect-error -- Testing
             consequent: EMPTY
           }
         },
+        // @ts-expect-error -- Testing
         alternate: EMPTY
       })).to.be.false;
     });

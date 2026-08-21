@@ -6,8 +6,8 @@
   "main": "./dist/esutils.min.js",
   "type": "module",
   "exports": {
-    "import": "./dist/esutils.esm.min.js",
-    "require": "./dist/esutils.min.js"
+    "types": "./dist/utils.d.ts",
+    "import": "./dist/esutils.esm.min.js"
   },
   "version": "2.0.4-dev",
   "engines": {
@@ -37,11 +37,16 @@
     "url": "http://github.com/estools/esutils.git"
   },
   "devDependencies": {
+    "@arethetypeswrong/cli": "^0.18.5",
     "@babel/core": "^8.0.1",
     "@babel/preset-env": "^8.0.2",
     "@babel/register": "^8.0.1",
     "@rollup/plugin-babel": "^7.1.0",
     "@rollup/plugin-terser": "^1.0.0",
+    "@types/chai": "^5.2.3",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "^26.2.0",
+    "@types/regenerate": "^1.4.3",
     "@unicode/unicode-17.0.0": "^1.6.17",
     "c8": "^12.0.0",
     "chai": "~6.2.2",
@@ -67,10 +72,16 @@
     ]
   },
   "scripts": {
+    "tsc": "tsc",
+    "tsc-prod": "tsc -p tsconfig-prod.json",
+    "attw": "attw --pack . --profile node16 --profile esm-only",
     "build": "rollup -c",
     "test": "npm run lint && npm run unit-test",
     "lint": "eslint .",
     "unit-test": "c8 mocha --require @babel/register --require chai/register-expect.js test/**",
     "generate-regex": "node tools/generate-identifier-regex.js"
+  },
+  "dependencies": {
+    "@types/estree": "^1.0.9"
   }
 }

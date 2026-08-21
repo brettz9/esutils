@@ -24,14 +24,14 @@
 
 /**
  *
- * @param {import('eslint').Rule.Node} node
+ * @param {unknown} node
  * @returns {boolean}
  */
 function isExpression (node) {
-  if (node === null || node === undefined) {
+  if (node === null || typeof node !== 'object') {
     return false;
   }
-  switch (node.type) {
+  switch ('type' in node && node.type) {
   case 'ArrayExpression':
   case 'AssignmentExpression':
   case 'BinaryExpression':
@@ -56,14 +56,14 @@ function isExpression (node) {
 
 /**
  *
- * @param {import('eslint').Rule.Node} node
+ * @param {unknown} node
  * @returns {boolean}
  */
 function isIterationStatement (node) {
-  if (node === null || node === undefined) {
+  if (node === null || typeof node !== 'object') {
     return false;
   }
-  switch (node.type) {
+  switch ('type' in node && node.type) {
   case 'DoWhileStatement':
   case 'ForInStatement':
   case 'ForStatement':
@@ -76,14 +76,14 @@ function isIterationStatement (node) {
 
 /**
  *
- * @param {import('eslint').Rule.Node} node
+ * @param {unknown} node
  * @returns {boolean}
  */
 function isStatement (node) {
-  if (node === null || node === undefined) {
+  if (node === null || typeof node !== 'object') {
     return false;
   }
-  switch (node.type) {
+  switch ('type' in node && node.type) {
   case 'BlockStatement':
   case 'BreakStatement':
   case 'ContinueStatement':
@@ -110,19 +110,19 @@ function isStatement (node) {
 
 /**
  *
- * @param {import('eslint').Rule.Node} node
+ * @param {unknown} node
  * @returns {boolean}
  */
 function isSourceElement (node) {
   return isStatement(node) || (
-    node !== undefined && node !== null && node.type === 'FunctionDeclaration'
+    node !== null && typeof node === 'object' && 'type' in node && node.type === 'FunctionDeclaration'
   );
 }
 
 /**
  *
- * @param {import('eslint').Rule.Node} node
- * @returns {import('eslint').Rule.Statement}
+ * @param {import('estree').Node} node
+ * @returns {import('estree').Statement|null}
  */
 function trailingStatement (node) {
   switch (node.type) {
@@ -145,7 +145,7 @@ function trailingStatement (node) {
 
 /**
  *
- * @param {import('eslint').Rule.Node} node
+ * @param {import('estree').Node} node
  * @returns {boolean}
  */
 function isProblematicIfStatement (node) {
@@ -162,7 +162,7 @@ function isProblematicIfStatement (node) {
         return true;
       }
     }
-    current = trailingStatement(current);
+    current = /** @type {import('estree').Statement} */ (trailingStatement(current));
   } while (current);
 
   return false;

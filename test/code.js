@@ -31,20 +31,30 @@ describe('code', function () {
     it('returns true if provided code is decimal digit', function () {
       const results = [];
       for (let ch = 0, i = 0; i <= 9; ch = ++i) {
-        results.push(expect(esutils.code.isDecimalDigit((String(ch)).codePointAt(0))).to.be.true);
+        results.push(expect(esutils.code.isDecimalDigit(
+          /** @type {number} */ (String(ch).codePointAt(0))
+        )).to.be.true);
       }
       return results;
     });
 
     it('returns false if provided code is not decimal digit', function () {
       let code, i, ref, ref1;
-      for (code = i = ref = 'a'.codePointAt(0), ref1 = 'z'.codePointAt(0); (ref <= ref1 ? i <= ref1 : i >= ref1); code = ref <= ref1 ? ++i : --i) {
+      for (
+        code = i = ref = /** @type {number} */ ('a'.codePointAt(0)), ref1 = /** @type {number} */ ('z'.codePointAt(0));
+        (ref <= ref1 ? i <= ref1 : i >= ref1);
+        code = ref <= ref1 ? ++i : --i
+      ) {
         expect(esutils.code.isDecimalDigit(code)).to.be.false;
       }
       const results = [];
 
       let j, ref2, ref3;
-      for (code = j = ref2 = 'A'.codePointAt(0), ref3 = 'Z'.codePointAt(0); (ref2 <= ref3 ? j <= ref3 : j >= ref3); code = ref2 <= ref3 ? ++j : --j) {
+      for (
+        code = j = ref2 = /** @type {number} */ ('A'.codePointAt(0)), ref3 = /** @type {number} */ ('Z'.codePointAt(0));
+        (ref2 <= ref3 ? j <= ref3 : j >= ref3);
+        code = ref2 <= ref3 ? ++j : --j
+      ) {
         results.push(expect(esutils.code.isDecimalDigit(code)).to.be.false);
       }
       return results;
@@ -53,15 +63,25 @@ describe('code', function () {
   describe('isHexDigit', function () {
     it('returns true if provided code is hexadecimal digit', function () {
       for (let ch = 0, i = 0; i <= 9; ch = ++i) {
-        expect(esutils.code.isHexDigit((String(ch)).codePointAt(0))).to.be.true;
+        expect(esutils.code.isHexDigit(
+          /** @type {number} */ (String(ch).codePointAt(0))
+        )).to.be.true;
       }
       let j, ref, ref1, code;
-      for (code = j = ref = 'a'.codePointAt(0), ref1 = 'f'.codePointAt(0); (ref <= ref1 ? j <= ref1 : j >= ref1); code = ref <= ref1 ? ++j : --j) {
+      for (
+        code = j = ref = /** @type {number} */ ('a'.codePointAt(0)), ref1 = /** @type {number} */ ('f'.codePointAt(0));
+        (ref <= ref1 ? j <= ref1 : j >= ref1);
+        code = ref <= ref1 ? ++j : --j
+      ) {
         expect(esutils.code.isHexDigit(code)).to.be.true;
       }
       const results = [];
       let k, ref2, ref3;
-      for (code = k = ref2 = 'A'.codePointAt(0), ref3 = 'F'.codePointAt(0); (ref2 <= ref3 ? k <= ref3 : k >= ref3); code = ref2 <= ref3 ? ++k : --k) {
+      for (
+        code = k = ref2 = /** @type {number} */ ('A'.codePointAt(0)), ref3 = /** @type {number} */ ('F'.codePointAt(0));
+        (ref2 <= ref3 ? k <= ref3 : k >= ref3);
+        code = ref2 <= ref3 ? ++k : --k
+      ) {
         results.push(expect(esutils.code.isHexDigit(code)).to.be.true);
       }
       return results;
@@ -69,12 +89,19 @@ describe('code', function () {
 
     it('returns false if provided code is not hexadecimal digit', function () {
       let code, i, ref, ref1;
-      for (code = i = ref = 'g'.codePointAt(0), ref1 = 'z'.codePointAt(0); (ref <= ref1 ? i <= ref1 : i >= ref1); code = ref <= ref1 ? ++i : --i) {
+      for (
+        code = i = ref = /** @type {number} */ ('g'.codePointAt(0)), ref1 = /** @type {number} */ ('z'.codePointAt(0));
+        (ref <= ref1 ? i <= ref1 : i >= ref1);
+        code = ref <= ref1 ? ++i : --i
+      ) {
         expect(esutils.code.isHexDigit(code)).to.be.false;
       }
       const results = [];
       let j, ref2, ref3;
-      for (code = j = ref2 = 'G'.codePointAt(0), ref3 = 'Z'.codePointAt(0); (ref2 <= ref3 ? j <= ref3 : j >= ref3); code = ref2 <= ref3 ? ++j : --j) {
+      for (
+        code = j = ref2 = /** @type {number} */ ('G'.codePointAt(0)), ref3 = /** @type {number} */ ('Z'.codePointAt(0));
+        (ref2 <= ref3 ? j <= ref3 : j >= ref3);
+        code = ref2 <= ref3 ? ++j : --j) {
         results.push(expect(esutils.code.isHexDigit(code)).to.be.false);
       }
       return results;
@@ -84,22 +111,34 @@ describe('code', function () {
     it('returns true if provided code is octal digit', function () {
       const results = [];
       for (let ch = 0, i = 0; i <= 7; ch = ++i) {
-        results.push(expect(esutils.code.isOctalDigit((String(ch)).codePointAt(0))).to.be.true);
+        results.push(expect(esutils.code.isOctalDigit(
+          /** @type {number} */ (String(ch).codePointAt(0))
+        )).to.be.true);
       }
       return results;
     });
 
     it('returns false if provided code is not octal digit', function () {
       for (let ch = 8, i = 8; i <= 9; ch = ++i) {
-        expect(esutils.code.isOctalDigit((String(ch)).codePointAt(0))).to.be.false;
+        expect(esutils.code.isOctalDigit(
+          /** @type {number} */ (String(ch).codePointAt(0))
+        )).to.be.false;
       }
       let code, j, ref, ref1;
-      for (code = j = ref = 'a'.codePointAt(0), ref1 = 'z'.codePointAt(0); (ref <= ref1 ? j <= ref1 : j >= ref1); code = ref <= ref1 ? ++j : --j) {
+      for (
+        code = j = ref = /** @type {number} */ ('a'.codePointAt(0)), ref1 = /** @type {number} */ ('z'.codePointAt(0));
+        (ref <= ref1 ? j <= ref1 : j >= ref1);
+        code = ref <= ref1 ? ++j : --j
+      ) {
         expect(esutils.code.isOctalDigit(code)).to.be.false;
       }
       const results = [];
       let k, ref2, ref3;
-      for (code = k = ref2 = 'A'.codePointAt(0), ref3 = 'Z'.codePointAt(0); (ref2 <= ref3 ? k <= ref3 : k >= ref3); code = ref2 <= ref3 ? ++k : --k) {
+      for (
+        code = k = ref2 = /** @type {number} */ ('A'.codePointAt(0)), ref3 = /** @type {number} */ ('Z'.codePointAt(0));
+        (ref2 <= ref3 ? k <= ref3 : k >= ref3);
+        code = ref2 <= ref3 ? ++k : --k
+      ) {
         results.push(expect(esutils.code.isOctalDigit(code)).to.be.false);
       }
       return results;
@@ -140,15 +179,25 @@ describe('code', function () {
 
     it('returns false if provided code is not white space', function () {
       for (let ch = 0, i = 0; i <= 9; ch = ++i) {
-        expect(esutils.code.isWhiteSpace((String(ch)).codePointAt(0))).to.be.false;
+        expect(esutils.code.isWhiteSpace(
+          /** @type {number} */ (String(ch).codePointAt(0))
+        )).to.be.false;
       }
       let code, j, ref, ref1;
-      for (code = j = ref = 'a'.codePointAt(0), ref1 = 'z'.codePointAt(0); (ref <= ref1 ? j <= ref1 : j >= ref1); code = ref <= ref1 ? ++j : --j) {
+      for (
+        code = j = ref = /** @type {number} */ ('a'.codePointAt(0)), ref1 = /** @type {number} */ ('z'.codePointAt(0));
+        (ref <= ref1 ? j <= ref1 : j >= ref1);
+        code = ref <= ref1 ? ++j : --j
+      ) {
         expect(esutils.code.isWhiteSpace(code)).to.be.false;
       }
       const results = [];
       let k, ref2, ref3;
-      for (code = k = ref2 = 'A'.codePointAt(0), ref3 = 'Z'.codePointAt(0); (ref2 <= ref3 ? k <= ref3 : k >= ref3); code = ref2 <= ref3 ? ++k : --k) {
+      for (
+        code = k = ref2 = /** @type {number} */ ('A'.codePointAt(0)), ref3 = /** @type {number} */ ('Z'.codePointAt(0));
+        (ref2 <= ref3 ? k <= ref3 : k >= ref3);
+        code = ref2 <= ref3 ? ++k : --k
+      ) {
         results.push(expect(esutils.code.isWhiteSpace(code)).to.be.false);
       }
       return results;
@@ -163,15 +212,25 @@ describe('code', function () {
 
     it('returns false if provided code is not line terminator', function () {
       for (let ch = 0, i = 0; i <= 9; ch = ++i) {
-        expect(esutils.code.isLineTerminator((String(ch)).codePointAt(0))).to.be.false;
+        expect(esutils.code.isLineTerminator(
+          /** @type {number} */ (String(ch).codePointAt(0))
+        )).to.be.false;
       }
       let code, j, ref, ref1;
-      for (code = j = ref = 'a'.codePointAt(0), ref1 = 'z'.codePointAt(0); (ref <= ref1 ? j <= ref1 : j >= ref1); code = ref <= ref1 ? ++j : --j) {
+      for (
+        code = j = ref = /** @type {number} */ ('a'.codePointAt(0)), ref1 = /** @type {number} */ ('z'.codePointAt(0));
+        (ref <= ref1 ? j <= ref1 : j >= ref1);
+        code = ref <= ref1 ? ++j : --j
+      ) {
         expect(esutils.code.isLineTerminator(code)).to.be.false;
       }
       const results = [];
       let k, ref2, ref3;
-      for (code = k = ref2 = 'A'.codePointAt(0), ref3 = 'Z'.codePointAt(0); (ref2 <= ref3 ? k <= ref3 : k >= ref3); code = ref2 <= ref3 ? ++k : --k) {
+      for (
+        code = k = ref2 = /** @type {number} */ ('A'.codePointAt(0)), ref3 = /** @type {number} */ ('Z'.codePointAt(0));
+        (ref2 <= ref3 ? k <= ref3 : k >= ref3);
+        code = ref2 <= ref3 ? ++k : --k
+      ) {
         results.push(expect(esutils.code.isLineTerminator(code)).to.be.false);
       }
       return results;
@@ -183,13 +242,17 @@ describe('code', function () {
       const ref = characters.map(function (ch) {
         return ch.codePointAt(0);
       });
-      const results = Array.from(ref, (code) => expect(esutils.code.isIdentifierStartES5(code)).to.be.true);
+      const results = Array.from(ref, (code) => expect(
+        esutils.code.isIdentifierStartES5(/** @type {number} */ (code))
+      ).to.be.true);
       return results;
     });
     it('returns false if provided code cannot be a start of Identifier in ES5', function () {
       const results = [];
       for (let ch = 0, i = 0; i <= 9; ch = ++i) {
-        results.push(expect(esutils.code.isIdentifierStartES5((String(ch)).codePointAt(0))).to.be.false);
+        results.push(expect(esutils.code.isIdentifierStartES5(
+          /** @type {number} */ (String(ch).codePointAt(0))
+        )).to.be.false);
       }
       return results;
     });
@@ -201,17 +264,25 @@ describe('code', function () {
         return ch.codePointAt(0);
       });
       for (const code of ref) {
-        expect(esutils.code.isIdentifierPartES5(code)).to.be.true;
+        expect(esutils.code.isIdentifierPartES5(
+          /** @type {number} */ (code)
+        )).to.be.true;
       }
       const results = [];
       for (let ch = 0, j = 0; j <= 9; ch = ++j) {
-        results.push(expect(esutils.code.isIdentifierPartES5((String(ch)).codePointAt(0))).to.be.true);
+        results.push(expect(esutils.code.isIdentifierPartES5(
+          /** @type {number} */ (String(ch).codePointAt(0))
+        )).to.be.true);
       }
       return results;
     });
     it('returns false if provided code cannot be a part of Identifier in ES5', function () {
-      expect(esutils.code.isIdentifierPartES5('+'.codePointAt(0))).to.be.false;
-      expect(esutils.code.isIdentifierPartES5('-'.codePointAt(0))).to.be.false;
+      expect(esutils.code.isIdentifierPartES5(
+        /** @type {number} */ ('+'.codePointAt(0))
+      )).to.be.false;
+      expect(esutils.code.isIdentifierPartES5(
+        /** @type {number} */ ('-'.codePointAt(0))
+      )).to.be.false;
     });
   });
   describe('isIdentifierStartES6', function () {
@@ -220,14 +291,18 @@ describe('code', function () {
       const ref = characters.map(function (ch) {
         return ch.codePointAt(0);
       });
-      const results = Array.from(ref, (code) => expect(esutils.code.isIdentifierStartES6(code)).to.be.true);
+      const results = Array.from(ref, (code) => expect(esutils.code.isIdentifierStartES6(
+        /** @type {number} */ (code)
+      )).to.be.true);
       return results;
     });
 
     it('returns false if provided code cannot be a start of Identifier in ES6', function () {
       const results = [];
       for (let ch = 0, i = 0; i <= 9; ch = ++i) {
-        results.push(expect(esutils.code.isIdentifierStartES6((String(ch)).codePointAt(0))).to.be.false);
+        results.push(expect(esutils.code.isIdentifierStartES6(
+          /** @type {number} */ (String(ch).codePointAt(0))
+        )).to.be.false);
       }
       return results;
     });
@@ -240,11 +315,15 @@ describe('code', function () {
         return ch.codePointAt(0);
       });
       for (const code of ref) {
-        expect(esutils.code.isIdentifierPartES6(code)).to.be.true;
+        expect(esutils.code.isIdentifierPartES6(
+          /** @type {number} */ (code)
+        )).to.be.true;
       }
       const results = [];
       for (let ch = 0, j = 0; j <= 9; ch = ++j) {
-        results.push(expect(esutils.code.isIdentifierPartES6((String(ch)).codePointAt(0))).to.be.true);
+        results.push(expect(esutils.code.isIdentifierPartES6(
+          /** @type {number} */ (String(ch).codePointAt(0))
+        )).to.be.true);
       }
       return results;
     });
@@ -252,8 +331,12 @@ describe('code', function () {
       expect(esutils.code.isIdentifierPartES6(0xE01D5)).to.be.true;
     });
     it('returns false if provided code cannot be a part of Identifier in ES6', function () {
-      expect(esutils.code.isIdentifierPartES6('+'.codePointAt(0))).to.be.false;
-      expect(esutils.code.isIdentifierPartES6('-'.codePointAt(0))).to.be.false;
+      expect(esutils.code.isIdentifierPartES6(
+        /** @type {number} */ ('+'.codePointAt(0))
+      )).to.be.false;
+      expect(esutils.code.isIdentifierPartES6(
+        /** @type {number} */ ('-'.codePointAt(0))
+      )).to.be.false;
     });
   });
 });

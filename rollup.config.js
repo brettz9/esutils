@@ -32,8 +32,6 @@ function getRollupObject ({minifying, format = 'umd'} = {}) {
 }
 
 export default [
-  getRollupObject({minifying: true, format: 'umd'}),
-  getRollupObject({minifying: false, format: 'umd'}),
   getRollupObject({minifying: true, format: 'esm'}),
   getRollupObject({minifying: false, format: 'esm'})
 ];

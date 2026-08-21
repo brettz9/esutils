@@ -48,7 +48,7 @@ function isStrictModeReservedWordES6 (id) {
 /**
  *
  * @param {string} id
- * @param {boolean} strict
+ * @param {boolean} [strict]
  * @returns {boolean}
  */
 function isKeywordES6 (id, strict) {
@@ -81,7 +81,7 @@ function isKeywordES6 (id, strict) {
 /**
  *
  * @param {string} id
- * @param {boolean} strict
+ * @param {boolean} [strict]
  * @returns {boolean}
  */
 function isKeywordES5 (id, strict) {
@@ -95,7 +95,7 @@ function isKeywordES5 (id, strict) {
 /**
  *
  * @param {string} id
- * @param {boolean} strict
+ * @param {boolean} [strict]
  * @returns {boolean}
  */
 function isReservedWordES5 (id, strict) {
@@ -105,7 +105,7 @@ function isReservedWordES5 (id, strict) {
 /**
  *
  * @param {string} id
- * @param {boolean} strict
+ * @param {boolean} [strict]
  * @returns {boolean}
  */
 function isReservedWordES6 (id, strict) {
@@ -131,14 +131,14 @@ function isIdentifierNameES5 (id) {
     return false;
   }
 
-  const ch = id.codePointAt(0);
+  const ch = /** @type {number} */ (id.codePointAt(0));
   if (!code.isIdentifierStartES5(ch)) {
     return false;
   }
 
   for (let i = 1, iz = id.length; i < iz; ++i) {
     const c = id.codePointAt(i);
-    if (!code.isIdentifierPartES5(c)) {
+    if (!code.isIdentifierPartES5(/** @type {number} */ (c))) {
       return false;
     }
   }
@@ -192,7 +192,7 @@ function isIdentifierNameES6 (id) {
 /**
  *
  * @param {string} id
- * @param {boolean} strict
+ * @param {boolean} [strict]
  * @returns {boolean}
  */
 function isIdentifierES5 (id, strict) {
@@ -202,7 +202,7 @@ function isIdentifierES5 (id, strict) {
 /**
  *
  * @param {string} id
- * @param {boolean} strict
+ * @param {boolean} [strict]
  * @returns {boolean}
  */
 function isIdentifierES6 (id, strict) {

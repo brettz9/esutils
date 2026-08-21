@@ -12,9 +12,16 @@ const __dirname = import.meta.dirname;
 
 const dependencies = Object.keys(pkg.devDependencies);
 const unicodeDep = dependencies.find((name) => (/^@unicode\/unicode-\d/v).test(name));
-const {groups: {version}} = unicodeDep.match(/\D+(?<version>.+)$/v);
+if (!unicodeDep) {
+  throw new Error('Unicode dependency not found');
+}
+const version = unicodeDep.match(/\D+(?<version>.+)$/v)?.groups?.version ?? '';
 
 // Set up a shorthand function to import Unicode data.
+/**
+ * @param {string} what
+ * @returns {Promise<string[]>}
+ */
 const get = async function (what) {
   return (await import(`@unicode/unicode-${version}/${what}/code-points.js`)).default;
 };
